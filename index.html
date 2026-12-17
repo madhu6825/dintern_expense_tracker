@@ -1,0 +1,694 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>MoneyMate - Expense Tracker</title>
+
+    <link rel="stylesheet" href="style.css">
+
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;500;600;700&display=swap" rel="stylesheet">
+
+    <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+</head>
+
+<body>
+
+    <!-- LOGIN AND SIGNUP -->
+    <section id="authPage" class="auth-page">
+
+        <!-- STATIC MONEY DECORATIONS -->
+        <!-- Decorative Money Illustrations -->
+<div class="money-decorations" aria-hidden="true">
+
+    <!-- Green banknotes -->
+    <div class="money-note note-1">₹</div>
+    <div class="money-note note-2">₹</div>
+    <div class="money-note note-3">₹</div>
+    <div class="money-note note-4">₹</div>
+
+    <!-- Gold coins -->
+    <div class="money-coin coin-1">₹</div>
+    <div class="money-coin coin-2">₹</div>
+    <div class="money-coin coin-3">₹</div>
+    <div class="money-coin coin-4">₹</div>
+
+    <!-- Background rupee symbols -->
+    <div class="rupee-symbol rupee-1">₹</div>
+    <div class="rupee-symbol rupee-2">₹</div>
+    <div class="rupee-symbol rupee-3">₹</div>
+    <div class="rupee-symbol rupee-4">₹</div>
+
+</div>
+
+        <!-- AUTHENTICATION CARD -->
+        <div class="auth-card">
+
+            <div class="brand-logo">💜 MoneyMate</div>
+
+            <p class="auth-subtitle">Your money, your control.</p>
+
+            <!-- ANIMATED MONEY COUNTER -->
+            <div class="money-counter">
+                <span class="counter-label">
+                    Your savings journey starts here
+                </span>
+
+                <h2 id="moneyCounter">₹0</h2>
+
+                <span class="counter-caption">
+                    Small savings, big dreams! ✨
+                </span>
+            </div>
+
+            <!-- LOGIN AND SIGNUP TABS -->
+            <div class="auth-tabs">
+                <button id="loginTab" class="auth-tab active" type="button">
+                    Login
+                </button>
+
+                <button id="signupTab" class="auth-tab" type="button">
+                    Create Account
+                </button>
+            </div>
+
+            <!-- LOGIN FORM -->
+            <form id="loginForm">
+
+                <h2>Welcome Back!</h2>
+
+                <p class="muted">Log in to manage your money.</p>
+
+                <label for="loginEmail">Email Address</label>
+
+                <input
+                    id="loginEmail"
+                    type="email"
+                    placeholder="Enter your email"
+                    required
+                >
+
+                <label for="loginPassword">Password</label>
+
+                <input
+                    id="loginPassword"
+                    type="password"
+                    placeholder="Enter your password"
+                    required
+                >
+
+                <button class="primary-btn full-btn" type="submit">
+                    Login
+                </button>
+
+                <p id="loginMessage" class="form-message"></p>
+
+            </form>
+
+            <!-- SIGNUP FORM -->
+            <form id="signupForm" class="hidden">
+
+                <h2>Create Your Account</h2>
+
+                <p class="muted">
+                    Start tracking your income and expenses.
+                </p>
+
+                <label for="signupName">Full Name</label>
+
+                <input
+                    id="signupName"
+                    type="text"
+                    placeholder="Enter your name"
+                    required
+                >
+
+                <label for="signupEmail">Email Address</label>
+
+                <input
+                    id="signupEmail"
+                    type="email"
+                    placeholder="Enter your email"
+                    required
+                >
+
+                <label for="signupPassword">Password</label>
+
+                <input
+                    id="signupPassword"
+                    type="password"
+                    minlength="6"
+                    placeholder="At least 6 characters"
+                    required
+                >
+
+                <button class="primary-btn full-btn" type="submit">
+                    Create Account
+                </button>
+
+                <p id="signupMessage" class="form-message"></p>
+
+            </form>
+
+            <p class="demo-note">
+                Demo version: accounts are stored only in this browser.
+            </p>
+
+        </div>
+    </section>
+
+
+    <!-- =====================================
+         MAIN APPLICATION
+    ====================================== -->
+
+    <div id="appPage" class="app-layout hidden">
+
+        <!-- SIDEBAR -->
+        <aside class="sidebar">
+
+            <div class="sidebar-brand">💜 MoneyMate</div>
+
+            <div class="sidebar-user">
+
+                <div class="avatar" id="sidebarAvatar">U</div>
+
+                <div>
+                    <strong id="sidebarName">User</strong>
+                    <small>Personal Account</small>
+                </div>
+
+            </div>
+
+            <!-- NAVIGATION -->
+            <nav>
+
+                <a href="#dashboard" class="nav-link active">
+                    🏠 Dashboard
+                </a>
+
+                <a href="#transactionsSection" class="nav-link">
+                    💳 Transactions
+                </a>
+
+                <a href="#budgetSection" class="nav-link">
+                    🎯 Budget
+                </a>
+
+                <a href="#savingsSection" class="nav-link">
+                    💜 Savings Goals
+                </a>
+
+                <a href="#reportsSection" class="nav-link">
+                    📊 Reports
+                </a>
+
+                <a href="#profileSection" class="nav-link">
+                    👤 Profile
+                </a>
+
+            </nav>
+
+            <button id="logoutButton" class="logout-btn" type="button">
+                ↪ Logout
+            </button>
+
+        </aside>
+
+
+        <!-- MAIN CONTENT -->
+        <main class="main-content" id="dashboard">
+
+            <!-- TOP BAR -->
+            <header class="topbar">
+
+                <div>
+                    <h1>Dashboard</h1>
+
+                    <p class="muted">
+                        Welcome back, <span id="welcomeName">User</span>!
+                    </p>
+                </div>
+
+                <button id="themeButton" class="theme-btn" type="button">
+                    🌙 Dark Mode
+                </button>
+
+            </header>
+
+
+            <!-- SUMMARY CARDS -->
+            <section class="summary-grid">
+
+                <article class="summary-card income-card">
+                    <div class="summary-icon">↗</div>
+                    <p>Total Income</p>
+                    <h2 id="totalIncome">₹0.00</h2>
+                </article>
+
+                <article class="summary-card expense-card">
+                    <div class="summary-icon">↘</div>
+                    <p>Total Expenses</p>
+                    <h2 id="totalExpenses">₹0.00</h2>
+                </article>
+
+                <article class="summary-card balance-card">
+                    <div class="summary-icon">💰</div>
+                    <p>Remaining Balance</p>
+                    <h2 id="balance">₹0.00</h2>
+                </article>
+
+            </section>
+
+
+            <!-- MONTHLY BUDGET -->
+            <section class="panel" id="budgetSection">
+
+                <div class="section-heading">
+
+                    <div>
+                        <h2>Monthly Budget 🎯</h2>
+                        <p class="muted">
+                            Keep your spending under control.
+                        </p>
+                    </div>
+
+                </div>
+
+                <form id="budgetForm" class="budget-form">
+
+                    <div>
+                        <label for="budgetAmount">
+                            Set monthly budget (₹)
+                        </label>
+
+                        <input
+                            id="budgetAmount"
+                            type="number"
+                            min="1"
+                            step="0.01"
+                            placeholder="Example: 20000"
+                            required
+                        >
+                    </div>
+
+                    <button class="primary-btn" type="submit">
+                        Save Budget
+                    </button>
+
+                </form>
+
+                <div class="budget-info">
+
+                    <span>
+                        Spent: <strong id="budgetSpent">₹0.00</strong>
+                    </span>
+
+                    <span>
+                        Budget: <strong id="budgetTotal">Not set</strong>
+                    </span>
+
+                </div>
+
+                <div class="progress-track">
+                    <div id="budgetProgress" class="progress-fill"></div>
+                </div>
+
+                <p id="budgetMessage" class="budget-message">
+                    Set a budget to start tracking your spending.
+                </p>
+
+            </section>
+
+
+            <!-- SAVINGS GOALS -->
+            <section class="panel savings-panel" id="savingsSection">
+
+                <div class="section-heading">
+
+                    <div>
+                        <h2>💜 My Savings Goals</h2>
+
+                        <p class="muted">
+                            Dream big, save smart and achieve your goals!
+                        </p>
+                    </div>
+
+                </div>
+
+                <!-- SAVINGS SUMMARY -->
+                <div class="savings-summary">
+
+                    <div class="savings-summary-card">
+                        <span>🎯 Total Goals</span>
+                        <h3 id="totalGoals">0</h3>
+                    </div>
+
+                    <div class="savings-summary-card">
+                        <span>💰 Total Saved</span>
+                        <h3 id="totalSaved">₹0.00</h3>
+                    </div>
+
+                    <div class="savings-summary-card">
+                        <span>🏆 Total Target</span>
+                        <h3 id="totalTarget">₹0.00</h3>
+                    </div>
+
+                </div>
+
+
+                <!-- CREATE SAVINGS GOAL -->
+                <div class="goal-form-card">
+
+                    <h3>✨ Create a New Goal</h3>
+
+                    <p class="muted">
+                        What are you saving money for?
+                    </p>
+
+                    <form id="goalForm" class="goal-form">
+
+                        <div>
+                            <label for="goalName">Goal Name</label>
+
+                            <input
+                                id="goalName"
+                                type="text"
+                                placeholder="Example: Buy a Laptop"
+                                required
+                            >
+                        </div>
+
+                        <div>
+                            <label for="goalTarget">
+                                Target Amount (₹)
+                            </label>
+
+                            <input
+                                id="goalTarget"
+                                type="number"
+                                min="1"
+                                step="0.01"
+                                placeholder="Example: 60000"
+                                required
+                            >
+                        </div>
+
+                        <div>
+                            <label for="goalSaved">
+                                Already Saved (₹)
+                            </label>
+
+                            <input
+                                id="goalSaved"
+                                type="number"
+                                min="0"
+                                step="0.01"
+                                value="0"
+                                placeholder="Example: 5000"
+                                required
+                            >
+                        </div>
+
+                        <button class="primary-btn" type="submit">
+                            + Create Savings Goal
+                        </button>
+
+                    </form>
+
+                    <p id="goalNotification" class="notification"></p>
+
+                </div>
+
+
+                <!-- SAVINGS GOALS DISPLAY -->
+                <div class="goals-heading">
+
+                    <h3>Your Goals</h3>
+
+                    <span class="muted">
+                        Track your progress below
+                    </span>
+
+                </div>
+
+                <div id="goalsList" class="goals-grid">
+
+                    <div id="goalsEmptyState" class="goals-empty">
+
+                        <div>🌱</div>
+
+                        <h3>No Savings Goals Yet</h3>
+
+                        <p>
+                            Create your first goal and start saving today!
+                        </p>
+
+                    </div>
+
+                </div>
+
+            </section>
+
+
+            <!-- CHARTS -->
+            <section class="charts-grid" id="reportsSection">
+
+                <div class="panel chart-panel">
+
+                    <h2>Expense by Category</h2>
+
+                    <p class="muted">
+                        See where your money goes.
+                    </p>
+
+                    <div class="chart-container">
+                        <canvas id="categoryChart"></canvas>
+                    </div>
+
+                </div>
+
+                <div class="panel chart-panel">
+
+                    <h2>Monthly Overview</h2>
+
+                    <p class="muted">
+                        Income versus expenses and budget.
+                    </p>
+
+                    <div class="chart-container">
+                        <canvas id="monthlyChart"></canvas>
+                    </div>
+
+                </div>
+
+            </section>
+
+
+            <!-- ADD TRANSACTION -->
+            <section class="panel" id="addTransactionSection">
+
+                <h2>Add New Transaction</h2>
+
+                <p class="muted">
+                    Record your income or expenses.
+                </p>
+
+                <form id="transactionForm" class="transaction-form">
+
+                    <div>
+                        <label for="title">Transaction Title</label>
+
+                        <input
+                            id="title"
+                            type="text"
+                            placeholder="Example: Grocery shopping"
+                            required
+                        >
+                    </div>
+
+                    <div>
+                        <label for="amount">Amount (₹)</label>
+
+                        <input
+                            id="amount"
+                            type="number"
+                            min="0.01"
+                            step="0.01"
+                            placeholder="Enter amount"
+                            required
+                        >
+                    </div>
+
+                    <div>
+                        <label for="type">Transaction Type</label>
+
+                        <select id="type" required>
+                            <option value="">Select type</option>
+                            <option value="income">Income</option>
+                            <option value="expense">Expense</option>
+                        </select>
+                    </div>
+
+                    <div>
+                        <label for="category">Category</label>
+
+                        <select id="category" required>
+                            <option value="">Select category</option>
+                            <option>Salary</option>
+                            <option>Business</option>
+                            <option>Food</option>
+                            <option>Shopping</option>
+                            <option>Transport</option>
+                            <option>Bills</option>
+                            <option>Education</option>
+                            <option>Health</option>
+                            <option>Entertainment</option>
+                            <option>Other</option>
+                        </select>
+                    </div>
+
+                    <button class="primary-btn" type="submit">
+                        + Add Transaction
+                    </button>
+
+                </form>
+
+                <p id="notification" class="notification"></p>
+
+            </section>
+
+
+            <!-- TRANSACTION HISTORY -->
+            <section class="panel" id="transactionsSection">
+
+                <div class="section-heading">
+
+                    <div>
+                        <h2>Recent Transactions</h2>
+
+                        <p class="muted">
+                            View and manage your records.
+                        </p>
+                    </div>
+
+                    <button id="exportButton" class="secondary-btn" type="button">
+                        ⬇ Download CSV
+                    </button>
+
+                </div>
+
+                <div class="filter-row">
+
+                    <input
+                        id="searchInput"
+                        type="search"
+                        placeholder="Search transactions..."
+                    >
+
+                    <select id="typeFilter">
+                        <option value="all">All Types</option>
+                        <option value="income">Income</option>
+                        <option value="expense">Expense</option>
+                    </select>
+
+                    <select id="categoryFilter">
+                        <option value="all">All Categories</option>
+                        <option>Salary</option>
+                        <option>Business</option>
+                        <option>Food</option>
+                        <option>Shopping</option>
+                        <option>Transport</option>
+                        <option>Bills</option>
+                        <option>Education</option>
+                        <option>Health</option>
+                        <option>Entertainment</option>
+                        <option>Other</option>
+                    </select>
+
+                </div>
+
+                <div class="table-wrapper">
+
+                    <table>
+
+                        <thead>
+                            <tr>
+                                <th>Title</th>
+                                <th>Category</th>
+                                <th>Type</th>
+                                <th>Amount</th>
+                                <th>Date</th>
+                                <th>Action</th>
+                            </tr>
+                        </thead>
+
+                        <tbody id="transactionList"></tbody>
+
+                    </table>
+
+                </div>
+
+                <div id="emptyState" class="empty-state">
+
+                    <div>📭</div>
+
+                    <h3>No Transactions Yet</h3>
+
+                    <p>
+                        Add your first transaction to start tracking your money!
+                    </p>
+
+                </div>
+
+            </section>
+
+
+            <!-- PROFILE -->
+            <section class="panel" id="profileSection">
+
+                <h2>My Profile</h2>
+
+                <p class="muted">
+                    Update your personal details.
+                </p>
+
+                <form id="profileForm" class="profile-form">
+
+                    <div>
+                        <label for="profileName">Full Name</label>
+                        <input id="profileName" type="text" required>
+                    </div>
+
+                    <div>
+                        <label for="profileEmail">Email Address</label>
+                        <input id="profileEmail" type="email" disabled>
+                    </div>
+
+                    <button class="primary-btn" type="submit">
+                        Save Profile
+                    </button>
+
+                </form>
+
+                <p id="profileMessage" class="form-message"></p>
+
+            </section>
+
+
+            <!-- FOOTER -->
+            <footer>
+                © 2026 MoneyMate. Manage your money wisely.
+            </footer>
+
+        </main>
+
+    </div>
+
+
+    <!-- JAVASCRIPT -->
+    <script src="script.js"></script>
+
+</body>
+</html>
